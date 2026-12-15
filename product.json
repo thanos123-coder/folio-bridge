@@ -1,0 +1,33 @@
+{
+  "name": "Folio Bridge",
+  "slug": "folio-bridge",
+  "job": "Align a print edition’s page labels with ebook navigation anchors and isolate missing, duplicated or misplaced page targets.",
+  "category": "Creative production",
+  "color": "#874129",
+  "tint": "#fbe9da",
+  "story": "As an ebook production editor, you have a print proof with roman front matter and a supplement that restarts at 1. The ebook page list skips page 12 and duplicates page 13. Compare both exports before requesting repairs to the navigation targets.",
+  "tables": {
+    "pages": "List print pages in physical order. Use section for the numbering run and label for the literal printed label. Each section and label pair must be unique.",
+    "anchors": "In ebook reading order enter each target destination, its section and label. Repeated destinations and labels are allowed for diagnosis."
+  },
+  "method": "Match exact section and label pairs. Keep the first occurrence of each expected label as a candidate. Compute the longest strictly increasing subsequence of print positions in candidate order. Flag candidates outside that sequence, repeated labels and shared targets. Report print pages with no candidate separately. Limit each inventory to 20,000 rows.",
+  "handoff": "The ebook editor compares alignment with the print proof and uses exceptions to find missing labels, unexpected anchors and order breaks. Remove the duplicate target and rerun before moving the neighboring page.",
+  "limits": "Several equally long sequences may exist. An order warning identifies a possible repair, and matching labels cannot confirm that an anchor points to the right sentence.",
+  "checks": "Two runs of page 1 remain distinct. A repeated anchor leaves one first candidate. Swapping adjacent labels creates one order warning without inventing a missing page.",
+  "pilot": "Check one illustrated edition against a manual page audit. Measure missed targets and needless changes to correctly placed neighbors.",
+  "review": {
+    "change": "A sample longest order favors a later duplicate that fits. Every matching anchor also has links to its best neighboring sequence.",
+    "guide": "Inspect the pinned row in sampleOrder. To compare a different candidate, trace previousAnchor backward and nextAnchor forward in orderEvidence.",
+    "test": "For labels 2, 1, 2, 4, 3, 4 the sample keeps anchors 2, 3, 5 and 6, pinning the second copy of label 2.",
+    "limit": "One sample represents a longest order. A candidate with lostMatches leads to a shorter constrained route."
+  },
+  "upgrade": {
+    "table": "orderEvidence",
+    "title": "Separate fixed and competing anchors",
+    "guide": "Find anchors that occur in every longest order and use them as provisional neighbors. Compare competing rows by the number of matches each would cost. Inspect shared destinations separately.",
+    "example": "Both Body 13 rows fit the same rank in an alignment of four labels. They share a destination and neither is mandatory.",
+    "change": "Two ordering passes classify every anchor, including later duplicates, across all longest print-label alignments.",
+    "limit": "The comparison uses exact section and label pairs and allows any repeated occurrence. An ordered target may still land at the wrong sentence."
+  },
+  "tip": "Look for a spacing hint on both a missing and an unexpected label. Correct the source export before adding another anchor for the same page."
+}

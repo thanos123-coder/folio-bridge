@@ -1,0 +1,51 @@
+{
+  "pages": [
+    {
+      "section": "Preface",
+      "label": "iv"
+    },
+    {
+      "section": "Body",
+      "label": "1"
+    },
+    {
+      "section": "Body",
+      "label": "12"
+    },
+    {
+      "section": "Body",
+      "label": "13"
+    },
+    {
+      "section": "Supplement",
+      "label": "1"
+    }
+  ],
+  "anchors": [
+    {
+      "target": "intro#iv",
+      "section": "Preface",
+      "label": "iv"
+    },
+    {
+      "target": "body#one",
+      "section": "Body",
+      "label": "1"
+    },
+    {
+      "target": "body#thirteen",
+      "section": "Body",
+      "label": "13"
+    },
+    {
+      "target": "body#thirteen",
+      "section": "Body",
+      "label": "13"
+    },
+    {
+      "target": "extra#one",
+      "section": "Supplement",
+      "label": "1"
+    }
+  ]
+}

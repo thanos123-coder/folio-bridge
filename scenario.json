@@ -1,0 +1,103 @@
+{
+  "title": "The first duplicate becomes page twelve",
+  "note": "Change the first Body 13 entry to Body 12 and point it to body#twelve. All five anchors now align in order with separate destinations.",
+  "input": {
+    "pages": [
+      {
+        "section": "Preface",
+        "label": "iv"
+      },
+      {
+        "section": "Body",
+        "label": "1"
+      },
+      {
+        "section": "Body",
+        "label": "12"
+      },
+      {
+        "section": "Body",
+        "label": "13"
+      },
+      {
+        "section": "Supplement",
+        "label": "1"
+      }
+    ],
+    "anchors": [
+      {
+        "target": "intro#iv",
+        "section": "Preface",
+        "label": "iv"
+      },
+      {
+        "target": "body#one",
+        "section": "Body",
+        "label": "1"
+      },
+      {
+        "target": "body#twelve",
+        "section": "Body",
+        "label": "12"
+      },
+      {
+        "target": "body#thirteen",
+        "section": "Body",
+        "label": "13"
+      },
+      {
+        "target": "extra#one",
+        "section": "Supplement",
+        "label": "1"
+      }
+    ]
+  },
+  "table": "alignment",
+  "expected": [
+    {
+      "anchor": 1,
+      "target": "intro#iv",
+      "section": "Preface",
+      "label": "iv",
+      "printOrder": 1,
+      "occurrence": 1,
+      "status": "Aligned"
+    },
+    {
+      "anchor": 2,
+      "target": "body#one",
+      "section": "Body",
+      "label": "1",
+      "printOrder": 2,
+      "occurrence": 1,
+      "status": "Aligned"
+    },
+    {
+      "anchor": 3,
+      "target": "body#twelve",
+      "section": "Body",
+      "label": "12",
+      "printOrder": 3,
+      "occurrence": 1,
+      "status": "Aligned"
+    },
+    {
+      "anchor": 4,
+      "target": "body#thirteen",
+      "section": "Body",
+      "label": "13",
+      "printOrder": 4,
+      "occurrence": 1,
+      "status": "Aligned"
+    },
+    {
+      "anchor": 5,
+      "target": "extra#one",
+      "section": "Supplement",
+      "label": "1",
+      "printOrder": 5,
+      "occurrence": 1,
+      "status": "Aligned"
+    }
+  ]
+}
